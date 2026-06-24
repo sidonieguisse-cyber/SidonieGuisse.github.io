@@ -1,0 +1,427 @@
+/* RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Elms Sans", sans-serif;
+}
+
+body {
+  background-image: url("image/fond.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* ===========================
+   ENSEIGNE
+=========================== */
+#zone-enseigne {
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  z-index: 20;
+  display: inline-block;
+}
+
+#img-enseigne {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 360px;
+}
+
+#titre {
+  font-family: "Ballet", cursive;
+  font-weight: 400;
+  font-size: 50px;
+  color: #5c3d2e;
+  line-height: 1.15;
+  text-align: center;
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  width: 100%;
+}
+
+/* ===========================
+   RANG
+=========================== */
+#zone-rang {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 20;
+}
+
+#nom-rang {
+  font-family: "Ballet", cursive;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #5c3d2e;
+  text-shadow: 1px 1px 0 rgba(255,240,245,0.8), 0 0 10px rgba(255,240,245,0.7);
+  white-space: nowrap;
+}
+
+#progression-rang {
+  font-family: "Elms Sans", sans-serif;
+  font-size: 1rem;
+  color: #5c3d2e;
+  margin-top: 6px;
+  text-shadow: 1px 1px 0 rgba(255,240,245,0.8);
+  white-space: nowrap;
+}
+
+/* ===========================
+   BARRE DE PROGRESSION
+=========================== */
+#barre-progression {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+#barre-conteneur {
+  position: relative;
+  width: 420px;
+  height: 18px;
+  border-radius: 10px;
+  background: rgba(92,61,46,0.15);
+  border: 2.5px solid #e8d5b0;
+  overflow: visible;
+}
+
+#barre-remplissage {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: linear-gradient(to right, #fdf6ec, #f7e8d0, #fff0f5);
+  transition: width 0.5s ease-out;
+  box-shadow: 0 0 8px rgba(255,240,245,0.8);
+}
+
+#chantilly-barre {
+  position: absolute;
+  top: -15px;
+  left: 0%;
+  width: 36px;
+  height: auto;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,0.9));
+  display: none;
+  transition: left 0.5s ease-out;
+  z-index: 5;
+}
+
+/* ===========================
+   PATISSIERE
+=========================== */
+#zone-patissiere {
+  position: absolute;
+  left: 40px;
+  bottom: 30px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+#img-patissiere {
+  width: 200px;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(92,61,46,0.2));
+  transition: filter 0.3s, transform 0.1s;
+}
+
+#img-patissiere:hover { transform: scale(1.04); }
+
+#zone-patissiere.bloque { cursor: not-allowed; }
+#zone-patissiere.bloque #img-patissiere { filter: grayscale(100%) opacity(0.5); }
+
+#label-patissiere {
+  font-family: "Ballet", cursive;
+  font-size: 1.4rem;
+  color: #5c3d2e;
+  text-shadow: 1px 1px 0 rgba(255,240,245,0.9);
+}
+
+#prix-patissiere {
+  font-family: "Elms Sans", sans-serif;
+  font-size: 0.85rem;
+  color: #b09070;
+  background: rgba(255,248,240,0.85);
+  border: 1px solid #e8d5b0;
+  border-radius: 8px;
+  padding: 2px 12px;
+}
+
+#compte-patissieres {
+  font-family: "Elms Sans", sans-serif;
+  font-size: 0.8rem;
+  color: #5c3d2e;
+  text-shadow: 1px 1px 0 rgba(255,240,245,0.8);
+}
+
+/* ===========================
+   BOUTIQUE
+=========================== */
+#boutique {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 240px;
+  min-height: 560px;
+  background-color: rgba(255,248,240,0.93);
+  border: 2px solid #e8d5b0;
+  border-radius: 20px;
+  padding: 22px 16px;
+  box-shadow: 0 8px 32px rgba(92,61,46,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#boutique-titre {
+  font-family: "Ballet", cursive;
+  font-size: 1.5rem;
+  color: #5c3d2e;
+  margin-bottom: 12px;
+  text-align: center;
+  border-bottom: 1.5px solid #e8d5b0;
+  padding-bottom: 10px;
+  width: 100%;
+}
+
+#boutique-placeholder {
+  font-family: "Elms Sans", sans-serif;
+  font-style: italic;
+  color: #b09070;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+#liste-ingredients {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.ingredient-carte {
+  position: relative;
+  width: 100%;
+  background-color: rgba(255,255,255,0.7);
+  border: 1.5px solid #e8d5b0;
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.ingredient-carte:active { transform: scale(0.97); }
+.ingredient-carte img { width: 46px; height: 46px; object-fit: contain; display: block; margin: 0 auto 5px; }
+.ingredient-nom { font-family: "Elms Sans", sans-serif; font-size: 0.85rem; font-weight: bold; color: #5c3d2e; margin-bottom: 2px; }
+.ingredient-prix { font-family: "Elms Sans", sans-serif; font-size: 0.75rem; color: #b09070; margin-bottom: 2px; }
+.ingredient-bonus { font-family: "Elms Sans", sans-serif; font-size: 0.75rem; color: #c0785a; font-weight: bold; }
+
+.rupture {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-family: "Elms Sans", sans-serif;
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #cc4444;
+  border: 1.5px solid #cc4444;
+  background: rgba(255,255,255,0.88);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  display: none;
+}
+
+.ingredient-carte.bloque { opacity: 0.65; }
+.ingredient-carte.bloque .rupture { display: block; }
+
+/* ===========================
+   BOL
+=========================== */
+#zone-bol {
+  position: absolute;
+  bottom: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 20;
+}
+
+#affichage {
+  font-family: "Ballet", cursive;
+  font-size: 2rem;
+  color: #5c3d2e;
+  text-shadow: 1px 1px 0 rgba(255,240,245,0.9), 0 0 8px rgba(255,240,245,0.8);
+}
+
+#bol-conteneur { position: relative; display: inline-block; }
+
+#bol {
+  width: 200px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s;
+  filter: drop-shadow(2px 6px 10px rgba(0,0,0,0.2));
+}
+
+#bol:active { transform: scale(0.9) rotate(-6deg); }
+
+#effet-chantilly {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+#effet-chantilly.actif { animation: chantilly-flash 0.4s ease-out forwards; }
+
+@keyframes chantilly-flash {
+  0%   { opacity: 0.9; transform: scale(0.6); }
+  50%  { opacity: 0.6; transform: scale(1.1); }
+  100% { opacity: 0;   transform: scale(1.3); }
+}
+
+/* ===========================
+   MACARONS
+=========================== */
+.macaron-tombant {
+  position: fixed;
+  top: -80px;
+  z-index: 50;
+  cursor: pointer;
+  animation: tomberMacaron linear forwards;
+  filter: drop-shadow(0 4px 8px rgba(92,61,46,0.3));
+  user-select: none;
+}
+
+.macaron-tombant img {
+  width: 70px;
+  height: auto;
+  display: block;
+  animation: balancerMacaron 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes tomberMacaron {
+  0%   { top: -80px; opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 110vh; opacity: 0; }
+}
+
+@keyframes balancerMacaron {
+  0%   { transform: rotate(-8deg); }
+  100% { transform: rotate(8deg); }
+}
+
+/* ===========================
+   ANIMATION NIVEAU
+=========================== */
+#animation-niveau {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: rgba(255,248,240,0.96);
+  border: 2px solid #e8d5b0;
+  border-radius: 24px;
+  padding: 40px 50px;
+  box-shadow: 0 8px 40px rgba(92,61,46,0.25);
+}
+
+#animation-niveau.visible {
+  display: flex;
+  animation: apparaitreNiveau 0.5s ease-out forwards;
+}
+
+@keyframes apparaitreNiveau {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+#animation-niveau-texte {
+  font-family: "Ballet", cursive;
+  font-size: 2.8rem;
+  color: #5c3d2e;
+  text-align: center;
+  line-height: 1.3;
+}
+
+#ustencils-gauche {
+  width: 90px;
+  height: auto;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 2px 6px rgba(92,61,46,0.2));
+}
+
+#ustencils-droite {
+  width: 90px;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(92,61,46,0.2));
+}
+
+/* ===========================
+   TOAST
+=========================== */
+.toast {
+  position: fixed;
+  top: 45%; left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+  pointer-events: none;
+  animation: toastEntree 0.4s ease-out forwards;
+}
+
+@keyframes toastEntree {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.toast-inner {
+  font-family: "Elms Sans", sans-serif;
+  font-size: 1rem;
+  color: #5c3d2e;
+  background: rgba(255,248,240,0.96);
+  border: 1.5px solid #e8d5b0;
+  border-radius: 12px;
+  padding: 12px 28px;
+  box-shadow: 0 4px 20px rgba(92,61,46,0.15);
+  white-space: nowrap;
+}

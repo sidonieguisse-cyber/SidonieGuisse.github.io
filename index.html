@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Patisserie d'Ade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Elms+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="zone-enseigne">
+    <img src="image/enseigne.png" id="img-enseigne" alt="enseigne">
+    <h1 id="titre">La Patisserie<br>d'Ade</h1>
+  </div>
+
+  <div id="zone-rang">
+    <p id="nom-rang">Stagiaire en cuisine</p>
+    <p id="progression-rang">Prochain rang : Apprentie patissiere - 1 000 gateaux</p>
+  </div>
+
+  <div id="barre-progression">
+    <div id="barre-conteneur">
+      <div id="barre-remplissage"></div>
+      <img src="image/chantilly.png" id="chantilly-barre" alt="chantilly">
+    </div>
+  </div>
+
+  <div id="zone-patissiere">
+    <img src="image/patissiere.png" id="img-patissiere" alt="patissiere">
+    <p id="label-patissiere">Embaucher</p>
+    <p id="prix-patissiere">500 gateaux</p>
+    <p id="compte-patissieres">0 patissiere(s)</p>
+  </div>
+
+  <div id="boutique">
+    <h2 id="boutique-titre">Boutique en ligne</h2>
+    <p id="boutique-placeholder">Bientot disponible...</p>
+    <div id="liste-ingredients">
+
+      <div class="ingredient-carte" id="carte-farine">
+        <img src="image/farine.png" alt="farine">
+        <p class="ingredient-nom">Farine</p>
+        <p class="ingredient-prix">100 gateaux</p>
+        <p class="ingredient-bonus">+2 / clic</p>
+        <div class="rupture">rupture de stock</div>
+      </div>
+
+      <div class="ingredient-carte" id="carte-sucre">
+        <img src="image/sucre.png" alt="sucre">
+        <p class="ingredient-nom">Sucre</p>
+        <p class="ingredient-prix">400 gateaux</p>
+        <p class="ingredient-bonus">+5 / clic</p>
+        <div class="rupture">rupture de stock</div>
+      </div>
+
+      <div class="ingredient-carte" id="carte-beurre">
+        <img src="image/beurre.png" alt="beurre">
+        <p class="ingredient-nom">Beurre</p>
+        <p class="ingredient-prix">1 200 gateaux</p>
+        <p class="ingredient-bonus">+12 / clic</p>
+        <div class="rupture">rupture de stock</div>
+      </div>
+
+      <div class="ingredient-carte" id="carte-oeufs">
+        <img src="image/oeufs.png" alt="oeufs">
+        <p class="ingredient-nom">Oeufs</p>
+        <p class="ingredient-prix">4 000 gateaux</p>
+        <p class="ingredient-bonus">+30 / clic</p>
+        <div class="rupture">rupture de stock</div>
+      </div>
+
+      <div class="ingredient-carte" id="carte-lait">
+        <img src="image/lait.png" alt="lait">
+        <p class="ingredient-nom">Lait</p>
+        <p class="ingredient-prix">12 000 gateaux</p>
+        <p class="ingredient-bonus">+80 / clic</p>
+        <div class="rupture">rupture de stock</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="zone-bol">
+    <p id="affichage">0 gateaux</p>
+    <div id="bol-conteneur">
+      <img src="image/bol.png" id="bol" alt="bol de patissier">
+      <div id="effet-chantilly"></div>
+    </div>
+  </div>
+
+  <div id="animation-niveau">
+    <img src="image/ustencils.png" id="ustencils-gauche" alt="ustencils">
+    <p id="animation-niveau-texte"></p>
+    <img src="image/ustencils.png" id="ustencils-droite" alt="ustencils">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
